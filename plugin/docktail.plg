@@ -6,15 +6,22 @@
 <PLUGIN
   name="docktail"
   author="vcolombo"
-  version="2026.09.20"
+  version="2026.12.21"
   launch="Settings/DockTail"
-  pluginURL="https://raw.githubusercontent.com/vcolombo/docktail-unraid/main/plugin/docktail.plg"
+  pluginURL="https://raw.githubusercontent.com/joaosreis/docktail-unraid/main/plugin/docktail.plg"
   support="https://github.com/vcolombo/docktail-unraid/issues"
   min="7.0.0"
 >
 
 <CHANGES>
 <![CDATA[
+
+### 2026.12.21
+
+## What's Changed
+* chore: pin DockTail 1.9.3 by @github-actions[bot] in https://github.com/joaosreis/docktail-unraid/pull/1
+
+**Full Changelog**: https://github.com/joaosreis/docktail-unraid/compare/2026.09.20...2026.12.21
 
 ### 2026.09.20
 
@@ -27,34 +34,18 @@
 
 ## Updating
 
-Update through Unraid **Plugins → Check for Updates**, then open **Settings → DockTail** and check configuration and service status. If the plugin reports refused or unreadable configuration, follow the displayed guidance before restarting.
+Update through **Unraid Plugins → Check for Updates**, then open **Settings → DockTail** and check configuration and service status. If the plugin reports refused or unreadable configuration, follow the displayed guidance before restarting.
 
 The bundled DockTail version remains **1.7.9**.
 
-Full changes: https://github.com/vcolombo/docktail-unraid/compare/2026.09.03.9.5...2026.09.20
 
-### 2026.09.03.9.5
-
-Labels tab layout fix.
-
-The Enrolment table sat between the page heading and the builder, so on a server with a lot of containers the form you came for was pushed off screen - and the Label Builder heading had nothing visible under it. The builder now comes first and the Enrolment table sits at the end as reference.
-
-### 2026.09.03.9.4
-
-Licensing compliance for the packaged binary.
-
-The package shipped DockTail's compiled binary without the AGPL-3.0 licence text or any pointer to its source. It now installs `LICENSE` and `SOURCE` alongside the binary in `/usr/local/emhttp/plugins/docktail`, where `SOURCE` records the upstream repository, tag and exact commit the binary was built from.
-
-No functional changes.
-
-
-For older releases, see https://github.com/vcolombo/docktail-unraid/releases
+For older releases, see https://github.com/joaosreis/docktail-unraid/releases
 ]]>
 </CHANGES>
 
-<FILE Name="/boot/config/plugins/docktail/docktail-unraid-2026.09.20-noarch-1.txz">
-<URL>https://github.com/vcolombo/docktail-unraid/releases/download/2026.09.20/docktail-unraid-2026.09.20-noarch-1.txz</URL>
-<SHA256>e24b857c1165f794c3ec47cb17c405687088a3f6da6af5e78a6ca008bddee189</SHA256>
+<FILE Name="/boot/config/plugins/docktail/docktail-unraid-2026.12.21-noarch-1.txz">
+<URL>https://github.com/joaosreis/docktail-unraid/releases/download/2026.12.21/docktail-unraid-2026.12.21-noarch-1.txz</URL>
+<SHA256>f0e5234e270126421e5e1f658cfaf8fadd4fe62d990bc6d30f95d29af5c8b570</SHA256>
 </FILE>
 
 <!--
@@ -116,7 +107,7 @@ elif [ -e /boot/config/plugins/docktail/credentials.cfg ] || [ -L /boot/config/p
     echo "docktail: /boot/config/plugins/docktail/credentials.cfg is not a regular file - leaving it as it is. DockTail cannot store credentials there until it is replaced with one."
 fi
 
-upgradepkg --install-new /boot/config/plugins/docktail/docktail-unraid-2026.09.20-noarch-1.txz
+upgradepkg --install-new /boot/config/plugins/docktail/docktail-unraid-2026.12.21-noarch-1.txz
 
 
 # Drop the other release channel so both are never installed at once.
@@ -128,13 +119,13 @@ rm -f /var/log/plugins/docktail-preview.plg
 /usr/local/emhttp/plugins/docktail/restart.sh
 
 # Clean up superseded packages.
-rm -f $(ls /boot/config/plugins/docktail/docktail-unraid-*.txz 2>/dev/null | grep -v '2026.09.20')
+rm -f $(ls /boot/config/plugins/docktail/docktail-unraid-*.txz 2>/dev/null | grep -v '2026.12.21')
 
 echo ""
 echo "----------------------------------------------------"
 echo " docktail has been installed."
-echo " Plugin version:   2026.09.20"
-echo " DockTail version: 1.7.9"
+echo " Plugin version:   2026.12.21"
+echo " DockTail version: 1.9.3"
 echo ""
 echo " Configure it under Settings -> Network Services ->"
 echo " DockTail. DockTail needs the Tailscale plugin and a"
